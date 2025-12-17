@@ -1,0 +1,25 @@
+﻿@using workshop_8.models
+
+<div class="card m-2" style="width: 18rem;">
+    <img src="@Product.ImageUrl"
+         class="card-img-top"
+         alt="@Product.Name" />
+
+    <div class="card-body">
+        <h5 class="card-title">@Product.Name</h5>
+
+        <p class="card-text">
+            <strong>Price:</strong> $@Product.Price <br />
+            <strong>Likes:</strong> @Product.Likes ❤️
+        </p>
+
+        <button class="btn btn-outline-primary btn-sm">
+            Like
+        </button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Product Product { get; set; } = default!;
+}

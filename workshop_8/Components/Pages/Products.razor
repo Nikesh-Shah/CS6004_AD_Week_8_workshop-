@@ -1,10 +1,58 @@
 ﻿@page "/products"
 @layout ProductLayout
+@using workshop_8.models
 
 <h2>Products</h2>
 
-<ul>
-    <li>Product 1</li>
-    <li>Product 2</li>
-    <li>Product 3</li>
-</ul>
+<div class="d-flex flex-wrap">
+    @foreach (var product in ProductList)
+    {
+        <ProductCard Product="product" />
+    }
+</div>
+
+@code {
+    private List<Product> ProductList = new()
+    {
+        new Product
+        {
+            Id = 1,
+            Name = "Laptop",
+            Price = 1200,
+            Likes = 15,
+            ImageUrl = "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/dell-plus/db16250/notebook-db16250nt-copilot-pc-mg.png?fmt=png-alpha&pscan=auto&scl=1&wid=2048&hei=1397&qlt=100,1&resMode=sharp2&size=2048,1397&chrss=full&imwidth=5000"
+        },
+        new Product
+        {
+            Id = 2,
+            Name = "Phone",
+            Price = 800,
+            Likes = 25,
+            ImageUrl = "https://images.samsung.com/is/image/samsung/p6pim/levant/feature/166594882/levant-feature-modern--sleek-and-refined-549202865?$FB_TYPE_A_JPG$"
+        },
+        new Product
+        {
+            Id = 3,
+            Name = "Headphones",
+            Price = 150,
+            Likes = 10,
+            ImageUrl = "https://itti.com.np/_next/image?url=https%3A%2F%2Fadmin.itti.com.np%2Fstorage%2Fproduct%2Fugreen-hitune-max5-noise-cancelling-headphones-black-25255-price-nepal%2Fc093cb8a-e37f-44e4-922d-f6185aa32277.jpeg&w=3840&q=75"
+        },
+        new Product
+        {
+            Id = 4,
+            Name = "Watch",
+            Price = 250,
+            Likes = 18,
+            ImageUrl = "https://media.beaverbrooks.co.uk/i/beaverbrooks/M121108_0/Bulova-Marine-Star-45mm-Rose-Gold-Plated-Automatic-Mens-Watch-98A227-45-mm-Blue?$PDP_L_R$"
+        },
+        new Product
+        {
+            Id = 5,
+            Name = "Mouse",
+            Price = 70,
+            Likes = 30,
+            ImageUrl = "https://media.geeksforgeeks.org/wp-content/uploads/20250508130714821078/_Mouse-2.webp"
+        }
+    };
+}
