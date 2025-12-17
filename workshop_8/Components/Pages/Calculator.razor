@@ -1,0 +1,24 @@
+﻿@page "/calculator"
+
+<h2>Simple Calculator</h2>
+
+<div class="mb-2">
+    <input type="number" class="form-control"
+           placeholder="Enter first number"
+           @bind="Number1" />
+</div>
+
+<div class="mb-2">
+    <input type="number" class="form-control"
+           placeholder="Enter second number"
+           @bind="Number2" />
+</div>
+
+<div class="mb-3">
+    <button class="btn btn-primary me-1" @onclick="Add">Add</button>
+    <button class="btn btn-secondary me-1" @onclick="Subtract">Subtract</button>
+    <button class="btn btn-success me-1" @onclick="Multiply">Multiply</button>
+    <button class="btn btn-danger" @onclick="Divide">Divide</button>
+</div>
+
+<h4>Result: @Result</h4>
