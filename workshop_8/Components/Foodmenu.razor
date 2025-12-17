@@ -1,0 +1,42 @@
+﻿@using workshop_8.models
+
+<h3 class="mb-3">Food Menu</h3>
+
+<div class="d-flex flex-wrap">
+    @foreach (var item in FoodItems)
+    {
+        <ItemCard Name="@item.Name"
+                  Ingredients="@item.Ingredients"
+                  Price="@item.Price" />
+    }
+</div>
+
+@code {
+    private List<FoodItem> FoodItems = new()
+    {
+        new FoodItem
+        {
+            Name = "Momo",
+            Ingredients = "Flour, Minced Meat, Onion, Spices",
+            Price = 180
+        },
+        new FoodItem
+        {
+            Name = "Chowmein",
+            Ingredients = "Noodles, Vegetables, Soy Sauce",
+            Price = 150
+        },
+        new FoodItem
+        {
+            Name = "Pizza",
+            Ingredients = "Cheese, Tomato Sauce, Dough",
+            Price = 450
+        },
+        new FoodItem
+        {
+            Name = "Burger",
+            Ingredients = "Bun, Patty, Lettuce, Cheese",
+            Price = 300
+        }
+    };
+}
